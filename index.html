@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b426d">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; object-src blob:; frame-src blob:; style-src 'self'; script-src 'self'; connect-src 'self'; worker-src 'self';">
+  <title>HCG MED Móvil</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand"><span class="brand-logo">HCG</span><span><strong>HCG MED</strong><small>Expedientes móviles</small></span></div>
+    <div class="header-actions"><span class="readonly-pill">Solo lectura</span><button id="installBtn" type="button" class="ghost" hidden>Instalar</button></div>
+  </header>
+
+  <main>
+    <section id="welcomeScreen" class="gate-card">
+      <span class="eyebrow">Primera actualización</span>
+      <h1>Expedientes en tu celular</h1>
+      <p>Selecciona la copia protegida que generaste en la computadora. El archivo permanecerá cifrado dentro de este dispositivo.</p>
+      <label class="file-picker">Seleccionar actualización<input id="snapshotFileInput" type="file" accept=".hcgmobile,application/octet-stream"></label>
+      <div id="welcomeStatus" class="status-box">Aún no hay una copia móvil guardada.</div>
+      <ul class="safety-list"><li>No permite modificar expedientes.</li><li>Funciona sin internet después de instalarse.</li><li>La clave no se guarda en el celular.</li></ul>
+    </section>
+
+    <section id="unlockScreen" class="gate-card" hidden>
+      <span class="eyebrow">Copia protegida encontrada</span>
+      <h1>Abrir HCG MED</h1>
+      <div id="snapshotSummary" class="snapshot-summary"></div>
+      <form id="unlockForm">
+        <label>Clave de la copia móvil<input id="unlockPin" type="password" minlength="6" maxlength="128" autocomplete="current-password" inputmode="text" required></label>
+        <button id="unlockBtn" type="submit" class="primary">Abrir expedientes</button>
+      </form>
+      <p id="unlockStatus" class="status-box">Escribe la clave que utilizaste en la computadora.</p>
+      <button id="replaceSnapshotBtn" type="button" class="link-button">Seleccionar otra actualización</button>
+    </section>
+
+    <section id="appScreen" hidden>
+      <div class="mobile-toolbar">
+        <div><span>ÚLTIMA ACTUALIZACIÓN</span><strong id="lastUpdateText">—</strong></div>
+        <button id="lockBtn" type="button" class="ghost">Bloquear</button>
+      </div>
+      <div class="search-bar"><input id="patientSearch" type="search" autocomplete="off" placeholder="Buscar nombre, expediente, CURP o teléfono"><button id="updateSnapshotBtn" type="button" class="ghost">Actualizar</button></div>
+      <div id="appWorkspace" class="app-workspace">
+        <aside class="patient-browser">
+          <div class="list-heading"><strong>Pacientes</strong><span id="patientCount">0</span></div>
+          <div id="patientList" class="patient-list"></div>
+        </aside>
+        <section id="patientDetail" class="patient-detail">
+          <div class="empty-state"><span class="empty-logo">HCG</span><h2>Selecciona un paciente</h2><p>Aquí aparecerá su expediente clínico.</p></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div id="fileModal" class="modal" hidden>
+    <div class="modal-card">
+      <div class="modal-header"><div><span class="eyebrow">Archivo del expediente</span><h2 id="fileModalTitle">Archivo</h2></div><button id="closeFileModalBtn" type="button" class="close-button" aria-label="Cerrar">×</button></div>
+      <div id="fileModalBody" class="file-modal-body"></div>
+      <p id="fileModalDescription" class="file-description"></p>
+    </div>
+  </div>
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

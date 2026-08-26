@@ -1,0 +1,14 @@
+{
+  "name": "HCG MED Móvil",
+  "short_name": "HCG MED",
+  "description": "Visor protegido y sin conexión de expedientes HCG MED.",
+  "lang": "es-MX",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eef3f7",
+  "theme_color": "#0b426d",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
